@@ -655,6 +655,7 @@ const LOCALE_LOADERS = {
   pl: () => import("./locales/pl.json"),
   fi: () => import("./locales/fi.json"),
   sv: () => import("./locales/sv.json"),
+  tr: () => import("./locales/tr.json"),
 } as const;
 
 type SupportedLanguage = keyof typeof LOCALE_LOADERS;
