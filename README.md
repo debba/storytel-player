@@ -14,7 +14,7 @@
 <img src="docs/assets/og_image.png" width="90%"></img>
 
 ## Release Download:
-[![Windows](https://img.shields.io/badge/Windows-Download-blue?logo=windows)](https://github.com/debba/storytel-player/releases/download/v1.5.0/Storytel-Player-Setup-1.5.0.exe) [![macOS Intel](https://img.shields.io/badge/macOS_Intel-Download-black?logo=apple)](https://github.com/debba/storytel-player/releases/download/v1.5.0/Storytel-Player-1.5.0-mac-x64.dmg) [![macOS Apple Silicon](https://img.shields.io/badge/macOS_Apple_Silicon-Download-black?logo=apple)](https://github.com/debba/storytel-player/releases/download/v1.5.0/Storytel-Player-1.5.0-mac-arm64.dmg) [![Linux](https://img.shields.io/badge/Linux-Download-green?logo=linux)](https://github.com/debba/storytel-player/releases/download/v1.5.0/Storytel-Player-1.5.0.AppImage)
+[![Windows](https://img.shields.io/badge/Windows-Download-blue?logo=windows)](https://github.com/debba/storytel-player/releases/download/v1.6.0/Storytel-Player-Setup-1.6.0.exe) [![macOS Intel](https://img.shields.io/badge/macOS_Intel-Download-black?logo=apple)](https://github.com/debba/storytel-player/releases/download/v1.6.0/Storytel-Player-1.6.0-mac-x64.dmg) [![macOS Apple Silicon](https://img.shields.io/badge/macOS_Apple_Silicon-Download-black?logo=apple)](https://github.com/debba/storytel-player/releases/download/v1.6.0/Storytel-Player-1.6.0-mac-arm64.dmg) [![Linux](https://img.shields.io/badge/Linux-Download-green?logo=linux)](https://github.com/debba/storytel-player/releases/download/v1.6.0/Storytel-Player-1.6.0.AppImage)
 
 ## What's New
 
@@ -36,7 +36,7 @@ See the [CHANGELOG](CHANGELOG.md) for the full list of changes across all releas
 
 ✅ **Session Management**: Secure authentication with persistent storage via electron-store, automatic session refresh and transparent retry
 
-✅ **Internationalization**: English, Italian, German, Spanish, French, Swedish and Finnish (i18next) with automatic language detection
+✅ **Internationalization**: English, Italian, German, Spanish, French, Polish, Swedish, Finnish and Turkish (i18next) with automatic language detection
 
 ✅ **Cross-Platform**: Available for Windows, macOS (x64/ARM64), and Linux (x64/ARM64/ARMv7)
 

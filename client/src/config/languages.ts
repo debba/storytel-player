@@ -36,6 +36,7 @@ export const APP_LANGUAGES: readonly AppLanguage[] = [
     {code: 'pl', nativeName: 'Polski'},
     {code: 'fi', nativeName: 'Suomi'},
     {code: 'sv', nativeName: 'Svenska'},
+    {code: 'tr', nativeName: 'Türkçe'},
 ];
 
 export const SUPPORTED_LANGUAGE_CODES: readonly string[] = APP_LANGUAGES.map((l) => l.code);

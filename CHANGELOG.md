@@ -1,3 +1,14 @@
+# [1.6.0](https://github.com/debba/storytel-player/compare/v1.5.0...v1.6.0) (2026-12-01)
+
+### Features
+
+* **i18n:** add Turkish language support ([#53](https://github.com/debba/storytel-player/pull/53))
+* **player:** support hardware media keys and show the current book in the OS Now Playing widget ([#51](https://github.com/debba/storytel-player/pull/51))
+
+### Bug Fixes
+
+* **release:** include both macOS architectures in the auto-update metadata ([#50](https://github.com/debba/storytel-player/pull/50))
+
 # [1.5.0](https://github.com/debba/storytel-player/compare/v1.4.1...v1.5.0) (2026-11-03)
 
 ### Features

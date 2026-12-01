@@ -1,0 +1,300 @@
+{
+  "login": {
+    "title": "Storytel'e Giriş Yap",
+    "subtitle": "Sesli kitap arşivine eriş",
+    "email": "E-posta adresi",
+    "password": "Şifre",
+    "signIn": "Giriş Yap",
+    "signingIn": "Giriş yapılıyor...",
+    "ssoDivider": "veya",
+    "ssoGoogle": "Google ile Devam Et",
+    "ssoApple": "Apple ile Devam Et",
+    "ssoOpening": "Storytel giriş sayfası açılıyor...",
+    "errors": {
+      "required": "Lütfen hem e-posta adresinizi hem de şifrenizi girin",
+      "failed": "Giriş başarısız oldu",
+      "sessionExpired": "Oturumunuzun süresi doldu. Lütfen tekrar giriş yapın."
+    }
+  },
+  "dashboard": {
+    "title": "Kitaplığım",
+    "bookCount_one": "{{count}} kitap",
+    "bookCount_other": "{{count}} kitap",
+    "logout": "Çıkış Yap",
+    "settings": "Ayarlar",
+    "search": "Kitaplığımda ara...",
+    "searchCatalogPrompt": "Storytel kataloğunda ara",
+    "exploreCatalog": "Kataloğu keşfet (⌘K)",
+    "noBooks": "Kitap bulunamadı",
+    "emptyLibrary": "Kitaplığınız boş görünüyor.",
+    "noFilterMatch": "Filtrelerinizle eşleşen kitap bulunamadı.",
+    "resetFilters": "Filtreleri Sıfırla",
+    "loading": "Kitaplığınız yükleniyor...",
+    "loadError": "Kitaplık yüklenemedi",
+    "filters": {
+      "all": "Tümü",
+      "notStarted": "Başlanmadı",
+      "started": "Başlandı",
+      "concluded": "Tamamlandı"
+    }
+  },
+  "player": {
+    "chapters": "Bölümler",
+    "bookmarks": "Yer İmleri",
+    "addBookmark": "Yer İmi Ekle",
+    "speed": "Hız",
+    "skipBackward": "-{{seconds}} saniye",
+    "skipForward": "+{{seconds}} saniye",
+    "goTo": "Git",
+    "goto": "Git",
+    "playing": "Oynatılıyor",
+    "paused": "Duraklatıldı",
+    "nowPlaying": "Şu An Çalıyor:",
+    "loadingAudio": "Ses yükleniyor...",
+    "loadingBookData": "Kitap bilgileri yükleniyor...",
+    "loadError": "Ses akışı yüklenemedi",
+    "accessDenied": "Storytel bu sesli kitaba erişimi reddetti. Resmi Storytel uygulamasında oynatılıp oynatılmadığını kontrol edin. Apple veya Google ile giriş yaptıysanız Storytel e-posta adresiniz ve şifrenizle giriş yapmayı deneyin.",
+    "loadChaptersError": "Bölümler yüklenemedi",
+    "loadBookmarksError": "Yer imleri yüklenemedi",
+    "sleepTimer": "Uyku Zamanlayıcısı",
+    "endOfChapter": "Bölümün sonunda",
+    "off": "Kapalı",
+    "expand": "Tam Oynatıcıyı Aç",
+    "volume": "Ses Seviyesi",
+    "chapterOf": "{{total}} bölümden {{current}}.",
+    "timeUnits": {
+      "hours": "sa.",
+      "minutes": "dk.",
+      "seconds": "sn."
+    }
+  },
+  "bookmarks": {
+    "title": "Yer İmleriniz",
+    "noBookmarks": "Kaydedilmiş yer imi yok",
+    "createNew": "Yeni Yer İmi Oluştur",
+    "createTitle": "Yeni Yer İmi Oluştur",
+    "editTitle": "Yer İmini Düzenle",
+    "deleteTitle": "Yer İmini Sil",
+    "deleteConfirm": "Bu yer imini silmek istediğinizden emin misiniz?",
+    "deleteWarning": "Bu işlem geri alınamaz.",
+    "currentPosition": "Mevcut konum:",
+    "position": "Konum:",
+    "note": "Not",
+    "noteOptional": "Not (isteğe bağlı)",
+    "notePlaceholderCreate": "Bu yer imine bir not ekleyin...",
+    "notePlaceholderEdit": "Bu yer imi için notu düzenleyin...",
+    "save": "Yer İmini Kaydet",
+    "saveChanges": "Değişiklikleri Kaydet",
+    "tooltipEdit": "Yer imini düzenle",
+    "tooltipDelete": "Yer imini sil"
+  },
+  "errorState": {
+    "title": "Bir şeyler ters gitti",
+    "tryAgain": "Tekrar Dene",
+    "logoutHint": "Sorun devam ederse çıkış yapın",
+    "logout": "Çıkış Yap"
+  },
+  "common": {
+    "loading": "Yükleniyor...",
+    "error": "Hata",
+    "cancel": "İptal",
+    "save": "Kaydet",
+    "saving": "Kaydediliyor...",
+    "delete": "Sil",
+    "close": "Kapat"
+  },
+  "bookCard": {
+    "completed": "Tamamlandı",
+    "remaining": "kaldı",
+    "author": "Yazar:",
+    "narrator": "Seslendiren:"
+  },
+  "bookshelf": {
+    "remove": "Kitaplıktan Kaldır",
+    "removeTitle": "Kitap kaldırılsın mı?",
+    "removeMessage": "“{{title}}” Storytel kitaplığınızdan kaldırılacak. İstediğiniz zaman arama yaparak tekrar ekleyebilirsiniz.",
+    "removeConfirm": "Kaldır",
+    "removed": "Kitaplığınızdan kaldırıldı",
+    "errors": {
+      "removeFailed": "Kitap kitaplığınızdan kaldırılamadı.",
+      "removeNotConfirmed": "Storytel isteği kabul etti ancak kitap hala kitaplığınızda görünüyor."
+    }
+  },
+  "bookView": {
+    "saved": "Kaydedildi",
+    "addToLibrary": "Kitaplığa Ekle",
+    "inLibrary": "Kitaplıkta",
+    "savedToLibrary": "Kitap kitaplığınıza eklendi!",
+    "listen": "Dinle",
+    "language": "Dil",
+    "duration": "Süre",
+    "narrator": "Seslendiren",
+    "category": "Kategori",
+    "description": "Açıklama",
+    "noDescription": "Açıklama mevcut değil.",
+    "showMore": "daha fazla göster",
+    "showLess": "daha az göster",
+    "details": "Kitap Bilgileri:",
+    "loadError": "Kitap bilgileri yüklenemedi"
+  },
+  "chapters": {
+    "title": "Ses Kayıtları ve Bölümler",
+    "noChapters": "Kullanılabilir kayıt yok",
+    "chapter": "Bölüm",
+    "track": "Kayıt",
+    "tracks": "Kayıtlar"
+  },
+  "gotoModal": {
+    "title": "Zamana Git",
+    "description": "İstediğiniz zamanı girin ({{speed}}x hız dikkate alınarak)",
+    "hours": "Saat",
+    "minutes": "Dakika",
+    "seconds": "Saniye",
+    "cancel": "İptal",
+    "go": "Git"
+  },
+  "playbackSpeed": {
+    "title": "Oynatma Hızı",
+    "presets": "Hazır Hızlar",
+    "custom": "Özel Hız",
+    "confirm": "Onayla"
+  },
+  "tray": {
+    "noBookPlaying": "Şu anda çalan kitap yok",
+    "showApp": "Uygulamayı Göster",
+    "play": "Oynat",
+    "pause": "Duraklat",
+    "playPause": "Oynat/Duraklat",
+    "playbackSpeed": "Oynatma Hızı",
+    "about": "Hakkında",
+    "help": "Yardım",
+    "logout": "Çıkış Yap",
+    "quit": "Uygulamadan Çık"
+  },
+  "logout": {
+    "confirmTitle": "Çıkışı Onayla",
+    "confirmMessage": "Çıkış yapmak istediğinizden emin misiniz?",
+    "confirmButton": "Çıkış Yap",
+    "cancelButton": "İptal"
+  },
+  "download": {
+    "cancelTitle": "İndirmeyi İptal Et",
+    "cancelMessage": "Devam eden indirmeyi iptal etmek istediğinizden emin misiniz?",
+    "cancelWarning": "Kısmen indirilmiş dosya silinecek.",
+    "cancelButton": "İndirmeyi İptal Et",
+    "continueButton": "İndirmeye Devam Et",
+    "deleteTitle": "İndirilen Dosyayı Sil",
+    "deleteMessage": "İndirilen dosyayı silmek istediğinizden emin misiniz?",
+    "deleteWarning": "Çevrimdışı dinleyebilmek için dosyayı yeniden indirmeniz gerekecek.",
+    "deleteButton": "Dosyayı Sil",
+    "keepButton": "Dosyayı Sakla",
+    "failed": "İndirme başarısız oldu",
+    "operationFailed": "İndirilen dosya güncellenemedi"
+  },
+  "updater": {
+    "available": {
+      "title": "Güncelleme Mevcut",
+      "message": "Yeni bir sürüm mevcut:",
+      "download": "İndir",
+      "later": "Daha Sonra"
+    },
+    "ready": {
+      "title": "Güncelleme Hazır",
+      "message": "Güncelleme indirildi. Sürümü yüklemek için yeniden başlatın:",
+      "restart": "Şimdi Yeniden Başlat",
+      "later": "Daha Sonra"
+    }
+  },
+  "welcome": {
+    "title": "Storytel Player'a Hoş Geldiniz!",
+    "message": "Sesli kitaplarınız için geliştirilmiş açık kaynaklı bir masaüstü uygulaması olan Storytel Player'ı kullandığınız için teşekkür ederiz. Güncel kalmak ve geri bildirimlerinizi paylaşmak için topluluğumuza katılın!",
+    "starGithub": "GitHub'da Yıldız At",
+    "joinDiscord": "Discord'a Katıl",
+    "getStarted": "Başlayın"
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "community": "Topluluk",
+    "githubRepo": "GitHub Reposu",
+    "discordCommunity": "Discord'a Katıl",
+    "appearance": "Görünüm",
+    "alwaysOnTop": "Pencereyi her zaman üstte tut",
+    "alwaysOnTopDescription": "Pencere diğer pencerelerin üzerinde kalır",
+    "account": "Hesap",
+    "email": "E-posta",
+    "logout": "Çıkış Yap",
+    "developer": "Geliştirici",
+    "viewLogs": "Oturum Kayıtlarını Görüntüle",
+    "language": "Dil",
+    "languageAuto": "Otomatik"
+  },
+  "language": {
+    "title": "Dil",
+    "subtitle": "Uygulama arayüzünün dilini seçin.",
+    "auto": "Otomatik",
+    "autoDescription": "Sistem dilini kullan",
+    "autoResolved": "Sistem dilini kullanıyor · {{language}}",
+    "systemPreference": "Sistem dilleri: {{languages}}",
+    "change": "Dili değiştir ({{language}})",
+    "catalogNote": "Bu ayar yalnızca uygulama arayüzünün dilini değiştirir. Bulabileceğiniz kitaplar ve kitapların hangi dillerde olduğu, Storytel hesabınızın kayıtlı olduğu ülke tarafından belirlenir."
+  },
+  "logs": {
+    "title": "Uygulama Kayıtları",
+    "refresh": "Yenile",
+    "clear": "Temizle",
+    "empty": "Kayıt bulunamadı.",
+    "export": "Dışa Aktar",
+    "search": "Kayıtlarda ara...",
+    "typeAll": "Tüm Olaylar",
+    "typeError": "Hatalar",
+    "typeHttp": "HTTP Trafiği",
+    "typeAction": "Kullanıcı İşlemleri",
+    "confirmClear": "Tüm kayıtları temizlemek istediğinizden emin misiniz? Bu işlem geri alınamaz.",
+    "details": "Ayrıntılar"
+  },
+  "floatingMenu": {
+    "library": "Kitaplık",
+    "search": "Storytel kataloğunda ara",
+    "player": "Oynatıcı",
+    "settings": "Ayarlar",
+    "dockLabel": "Yüzen gezinme çubuğu"
+  },
+  "search": {
+    "title": "Storytel'de Ara",
+    "placeholder": "Kitap adına, yazara veya seslendirene göre ara...",
+    "results": "Arama sonuçları",
+    "hitCount_one": "{{count}} sonuç",
+    "hitCount_other": "{{count}} sonuç",
+    "hitCountFiltered": "{{total}} sonuçtan {{count}} tanesi",
+    "sortLabel": "Sırala:",
+    "sortRelevance": "En alakalı",
+    "sortTitle": "Kitap adı (A–Z)",
+    "sortDuration": "Önce en uzun",
+    "noResults": "Şu arama için kitap bulunamadı:",
+    "searching": "Aranıyor...",
+    "initialPrompt": "Storytel'in geniş sesli kitap kataloğunda arama yapmak için yazmaya başlayın",
+    "selectBookHint": "Önizlemek için bir kitap seçin",
+    "play": "Oynat",
+    "details": "Ayrıntılar",
+    "addToBookshelf": "Kitaplığa Ekle",
+    "addedToBookshelf": "Kitaplığa Eklendi",
+    "audiobook": "Sesli Kitap",
+    "ebook": "E-kitap",
+    "hours": "sa.",
+    "minutes": "dk.",
+    "shortcut": "İstediğiniz zaman ⌘K / Ctrl+K tuşlarına basın",
+    "allLanguages": "Tümü",
+    "filterByLanguage": "Dil",
+    "filterByLength": "Süre",
+    "allLengths": "Tüm süreler",
+    "autoFilterHint": "Okuduğunuz diller önceden seçildi. Tüm sonuçları görmek için “Tümü”nü seçin.",
+    "noResultsHint": "Yazımı kontrol edin veya başka bir arama terimi deneyin",
+    "noResultsInLanguages": "{{languages}} dillerinde sonuç bulunamadı.",
+    "noFilterMatch": "Seçilen filtrelerle eşleşen sonuç bulunamadı",
+    "showAllLanguages": "Tüm dilleri göster ({{total}})",
+    "errors": {
+      "addToBookshelfFailed": "Kitaplığa kitap eklenemedi. Kitap hesabınızın bulunduğu bölgede mevcut olmayabilir.",
+      "addToBookshelfNotConfirmed": "Storytel isteği kabul etti ancak kitap kitaplığınızda görünmedi. Aboneliğinize dahil olmayabilir."
+    }
+  }
+}
