@@ -52,6 +52,11 @@ const writeLocalPosition = async (consumableId: string, position: number) => {
   }
 };
 
+const streamErrorMessage = (err: any): string =>
+  err.response?.status === 403
+    ? i18n.t('player.accessDenied')
+    : err.response?.data?.error || err.message || i18n.t('player.loadError');
+
 export interface CurrentChapterInfo {
   number: number;
   title: string;
@@ -76,6 +81,7 @@ export interface AudioContextType {
   chapters: Chapter[];
   currentChapter: CurrentChapterInfo | null;
   loadBook: (book: BookShelfEntity | null, bookId: string, autoPlay?: boolean) => Promise<void>;
+  reloadStream: () => Promise<void>;
   togglePlayPause: () => void;
   seek: (seekTime: number) => void;
   skipForward: (seconds?: number) => void;
@@ -388,14 +394,57 @@ export function AudioProvider({ children }: { children: ReactNode }) {
       } catch (err: any) {
         if (requestId !== loadRequestIdRef.current) return;
         console.error('Failed to load audio stream:', err);
-        setError(err.response?.status === 403
-          ? i18n.t('player.accessDenied')
-          : err.response?.data?.error || err.message || i18n.t('player.loadError'));
+        setError(streamErrorMessage(err));
         setIsLoading(false);
       }
     },
     [loadChapters]
   );
+
+  // Resolve the active book's stream again, e.g. after its downloaded file was
+  // deleted. The current source still points at that file, and loadBook()
+  // keeps it because it skips a book whose stream is already loaded.
+  const reloadStream = useCallback(async () => {
+    const bookId = activeBookIdRef.current;
+    const consumableId = activeConsumableIdRef.current;
+    if (!bookId) return;
+
+    const audio = audioRef.current;
+    const wasPlaying = isPlayingRef.current;
+    if (audio) {
+      audio.pause();
+      // Keep the position so playback resumes where it left off. Only when
+      // the old source had loaded: before that, currentTime is just 0.
+      if (consumableId && audio.readyState >= HTMLMediaElement.HAVE_METADATA) {
+        const position = Math.floor(audio.currentTime * 1000);
+        if (position > 0) await writeLocalPosition(consumableId, position);
+      }
+    }
+
+    const requestId = ++loadRequestIdRef.current;
+    try {
+      setIsLoading(true);
+      setError(null);
+
+      const response = await api.post('/stream', { bookId, consumableId });
+      if (requestId !== loadRequestIdRef.current) return;
+
+      const streamUrl = response.data.streamUrl;
+      shouldAutoPlayRef.current = wasPlaying;
+      audioSrcRef.current = streamUrl;
+      setAudioSrc(streamUrl);
+
+      if (audio) {
+        audio.src = streamUrl;
+        audio.load();
+      }
+    } catch (err: any) {
+      if (requestId !== loadRequestIdRef.current) return;
+      console.error('Failed to reload audio stream:', err);
+      setError(streamErrorMessage(err));
+      setIsLoading(false);
+    }
+  }, []);
 
   // Restore previous session on launch
   useEffect(() => {
@@ -651,6 +700,7 @@ export function AudioProvider({ children }: { children: ReactNode }) {
         chapters,
         currentChapter,
         loadBook,
+        reloadStream,
         togglePlayPause,
         seek,
         skipForward,
@@ -679,6 +729,18 @@ export function AudioProvider({ children }: { children: ReactNode }) {
           console.error('Audio error:', e);
           setIsLoading(false);
           setIsPlaying(false);
+          // Tell the user when the source cannot be played (a missing local
+          // file, a rejected stream) instead of leaving a dead play button.
+          // MEDIA_ERR_ABORTED only means the source was replaced.
+          const mediaError = audioRef.current?.error;
+          if (audioSrcRef.current && mediaError && mediaError.code !== MediaError.MEDIA_ERR_ABORTED) {
+            trackAction('audio_error', {
+              bookId: activeBookIdRef.current,
+              code: mediaError.code,
+              message: mediaError.message,
+            });
+            setError(i18n.t('player.loadError'));
+          }
         }}
       />
       {children}

@@ -264,6 +264,10 @@ function PlayerView() {
                 trackAction('User deleted downloaded book', { bookId });
                 await api.delete(`/downloaded-file/${bookId}`);
                 setIsDownloaded(false);
+                // The player still points at the deleted file: switch to streaming
+                if (audio.activeBookId === bookId) {
+                    await audio.reloadStream();
+                }
             }
         } catch (err: any) {
             setError(err.response?.data?.error || err.message || t('download.operationFailed'));
