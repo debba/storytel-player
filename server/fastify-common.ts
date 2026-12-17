@@ -783,12 +783,25 @@ fastify.post<{
         response.data.pipe(writer);
 
         await new Promise<void>((resolve, reject) => {
-          writer.on("finish", () => resolve());
+          // Wait for "close" rather than "finish" so the file handle is
+          // released before the rename below
+          writer.on("close", () => resolve());
           writer.on("error", reject);
+          // pipe() does not forward source errors, so a dropped connection
+          // would otherwise leave this promise pending forever
+          response.data.on("error", reject);
           controller.signal.addEventListener("abort", () => {
             reject(new Error("Download cancelled"));
           });
         });
+
+        // A connection that ends early can still finish the writer cleanly;
+        // never promote a truncated file to a finished download
+        if (totalLength > 0 && downloadedLength < totalLength) {
+          throw new Error(
+            `Download incomplete: received ${downloadedLength} of ${totalLength} bytes`,
+          );
+        }
 
         fs.renameSync(partFilePath, localFilePath);
 
@@ -804,9 +817,19 @@ fastify.post<{
         // Clean up on error
         activeDownloads.delete(bookId);
 
-        // Remove partial file
-        if (fs.existsSync(partFilePath)) {
-          fs.unlinkSync(partFilePath);
+        // Remove partial file (close it first: Windows cannot delete an open file)
+        await new Promise<void>((resolve) => {
+          if (writer.closed) return resolve();
+          writer.once("close", () => resolve());
+          writer.destroy();
+        });
+        try {
+          if (fs.existsSync(partFilePath)) {
+            fs.unlinkSync(partFilePath);
+          }
+        } catch (err) {
+          // Not fatal: a .part file is never played and is replaced next time
+          console.error("Could not delete partial file:", err);
         }
 
         if (error.message === "Download cancelled") {
